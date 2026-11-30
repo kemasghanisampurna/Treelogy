@@ -2,9 +2,10 @@
   Plain-text review facts for llms.txt, llms-full.txt and agents.md.
   Totals come from Klaviyo Reviews through the `proof` snippet, the same figure
   shown everywhere on treelogy.com. Per-product figures are the Klaviyo
-  `reviews.*` product metafields. Marketplace store scores come from the
-  reviews_hub summary as scores only: marketplaces also count ratings that
-  cannot be copied one by one, so their rating totals are not comparable.
+  `reviews.*` product metafields. These text templates can only read
+  `settings` (no shop, collection or product objects), so products come from
+  the theme setting `proof_collection` ("all"). Marketplace store scores are
+  on /pages/reviews.
 
   @param {string} [product_handle] - A product handle: prints that product's figure only, e.g. "★4.97 (1959 buyer reviews)"
 
