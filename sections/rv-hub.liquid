@@ -5,6 +5,19 @@
   assign held = s.written.held.health_claim | plus: s.written.held.contact
   assign tp_source = 'Tokopedia & TikTok Shop'
   assign channel_ids = 'shopee,tokopedia,site' | split: ','
+  # Angka total (rata-rata & jumlah) = Klaviyo lewat snippet proof, sama dengan
+  # seluruh situs. Sebaran bintang = ringkasan Klaviyo yang ditulis
+  # claudedocs/klaviyo-reviews/sync-metafields.mjs, ditampilkan sebagai persen.
+  # reviews_hub (dashboard) tinggal untuk daftar ulasan tertulis, skor toko
+  # tiap marketplace, topik Tokopedia dan moderasi.
+  assign kv = shop.metafields.treelogy.reviews_summary.value
+-%}
+{%- capture rv_avg_raw %}{% render 'proof', key: 'rating', raw: true %}{% endcapture -%}
+{%- capture avg_txt %}{% render 'proof', key: 'rating' %}{% endcapture -%}
+{%- capture count_txt %}{% render 'proof', key: 'reviews' %}{% endcapture -%}
+{%- liquid
+  assign rv_avg = rv_avg_raw | strip | plus: 0
+  assign rv_updated = kv.updated_at | default: s.updated_at
 -%}
 
 <div class="rv" id="rv-{{ section.id }}" data-section="{{ section.id }}" data-pages="{{ s.pages | default: 1 }}">
@@ -17,43 +30,47 @@
       </nav>
       <p class="rv-eyebrow">{{ 'reviews_hub.eyebrow' | t }}</p>
       <h1 class="rv-title">{{ 'reviews_hub.title' | t }}</h1>
-      {%- capture avg_txt -%}{% render 'rv-num', n: s.average, decimals: 2 %}{%- endcapture -%}
-      {%- capture count_txt -%}{% render 'rv-num', n: s.ratings %}{%- endcapture -%}
       <p class="rv-lede">{{ 'reviews_hub.lede_html' | t: average: avg_txt, count: count_txt }}</p>
       <p class="rv-updated">
-        {%- assign updated_txt = s.updated_at | date: '%d/%m/%Y' -%}
-        <time datetime="{{ s.updated_at }}">{{ 'reviews_hub.updated' | t: date: updated_txt }}</time>
+        {%- assign updated_txt = rv_updated | date: '%d/%m/%Y' -%}
+        <time datetime="{{ rv_updated }}">{{ 'reviews_hub.updated' | t: date: updated_txt }}</time>
       </p>
 
       <div class="rv-score">
         <div class="rv-score__big">
           <span class="rv-score__num">{{ avg_txt }}</span>
           <span class="rv-score__of">{{ 'reviews_hub.out_of' | t }}</span>
-          {% render 'rv-stars', rating: s.average, size: 'lg' %}
+          {% render 'rv-stars', rating: rv_avg, size: 'lg' %}
           <span class="rv-score__count">{{ 'reviews_hub.ratings_count' | t: count: count_txt }}</span>
         </div>
-        <ul class="rv-dist" aria-label="{{ 'reviews_hub.sources_title' | t }}">
+        {%- assign kv_total = kv.count | plus: 0 -%}
+        {%- if kv_total > 0 -%}
+        <ul class="rv-dist" aria-label="{{ 'reviews_hub.dist_label' | t }}">
           {%- for star in (1..5) reversed -%}
             {%- liquid
               assign key = star | append: ''
-              assign n = s.distribution[key] | default: 0
-              assign pct = n | times: 100.0 | divided_by: s.ratings
+              assign n = kv.distribution[key] | default: 0
+              assign pct = n | times: 100.0 | divided_by: kv_total
+              assign pct_txt = pct | round | append: '%'
               if pct > 0 and pct < 1
                 assign pct = 1
+                assign pct_txt = '<1%'
               endif
             -%}
             <li class="rv-dist__row">
               <span class="rv-dist__label">{{ 'reviews_hub.star_row' | t: star: star }}</span>
               <span class="rv-dist__bar" aria-hidden="true"><span style="width: {{ pct }}%"></span></span>
-              <span class="rv-dist__n">{% render 'rv-num', n: n %}</span>
+              <span class="rv-dist__n">{{ pct_txt | escape }}</span>
             </li>
           {%- endfor -%}
         </ul>
+        {%- endif -%}
       </div>
     </header>
 
     <section class="rv-block" aria-labelledby="rv-sources-{{ section.id }}">
       <h2 class="rv-h2" id="rv-sources-{{ section.id }}">{{ 'reviews_hub.sources_title' | t }}</h2>
+      <p class="rv-note">{{ 'reviews_hub.sources_note' | t }}</p>
       <div class="rv-sources">
         {%- for id in channel_ids -%}
           {%- assign c = s.channels[id] -%}
@@ -71,7 +88,6 @@
                 <strong>{% render 'rv-num', n: score, decimals: 2 %}</strong>
                 {% render 'rv-stars', rating: score %}
               </p>
-              <p class="rv-source__count">{%- capture cc -%}{% render 'rv-num', n: c.ratings %}{%- endcapture -%}{{ 'reviews_hub.ratings_count' | t: count: cc }}</p>
               {%- assign source_key = 'reviews_hub.source_' | append: id -%}
               <p class="rv-source__text">{{ source_key | t }}</p>
               {%- if c.url != blank -%}
@@ -103,16 +119,20 @@
       <h2 class="rv-h2" id="rv-products-{{ section.id }}">{{ 'reviews_hub.products_title' | t }}</h2>
       <ul class="rv-products">
         {%- for p in s.products limit: 8 -%}
-          {%- assign prod = all_products[p.handle] -%}
-          {%- if prod.title != blank -%}
+          {%- liquid
+            assign prod = all_products[p.handle]
+            assign p_n = prod.metafields.reviews.rating_count.value | plus: 0
+            assign p_avg = prod.metafields.reviews.rating.value.rating
+          -%}
+          {%- if prod.title != blank and p_n > 0 -%}
             <li class="rv-product">
               <a class="rv-product__link" href="{{ prod.url }}">
                 {%- if prod.featured_image -%}
                   {{ prod.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', class: 'rv-product__img', alt: prod.title, widths: '120,240' }}
                 {%- endif -%}
                 <span class="rv-product__name">{{ prod.title }}</span>
-                <span class="rv-product__score">{% render 'rv-num', n: p.average, decimals: 2 %} {% render 'rv-stars', rating: p.average %}</span>
-                <span class="rv-product__n">{%- capture pn -%}{% render 'rv-num', n: p.ratings %}{%- endcapture -%}{{ 'reviews_hub.ratings_count' | t: count: pn }}</span>
+                <span class="rv-product__score">{% render 'rv-num', n: p_avg, decimals: 2 %} {% render 'rv-stars', rating: p_avg %}</span>
+                <span class="rv-product__n">{%- capture pn -%}{% render 'rv-num', n: p_n %}{%- endcapture -%}{{ 'reviews_hub.ratings_count' | t: count: pn }}</span>
               </a>
             </li>
           {%- endif -%}

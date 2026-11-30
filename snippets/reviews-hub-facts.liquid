@@ -1,24 +1,31 @@
 {% doc %}
-  Plain-text review facts for llms.txt, llms-full.txt and agents.md, read live from the
-  reviews_hub summary that the review service writes. Prints nothing until it exists.
+  Plain-text review facts for llms.txt, llms-full.txt and agents.md.
+  Totals come from Klaviyo Reviews through the `proof` snippet, the same figure
+  shown everywhere on treelogy.com. Per-product figures are the Klaviyo
+  `reviews.*` product metafields. Marketplace store scores come from the
+  reviews_hub summary as scores only: marketplaces also count ratings that
+  cannot be copied one by one, so their rating totals are not comparable.
 
-  @param {string} [product_handle] - A product handle: prints that product's figure only, e.g. "★4.97 (1794 buyer ratings)"
+  @param {string} [product_handle] - A product handle: prints that product's figure only, e.g. "★4.97 (1959 buyer reviews)"
 
   @example
   {% render 'reviews-hub-facts' %}
 {% enddoc %}
-{%- assign s = shop.metafields.reviews_hub.summary.value -%}
-{%- if s != blank -%}
-  {%- if product_handle != blank -%}
-    {%- for p in s.products -%}
-      {%- if p.handle == product_handle -%}★{{ p.average }} ({{ p.ratings }} buyer ratings, see /pages/reviews){%- break -%}{%- endif -%}
-    {%- endfor -%}
-  {%- else -%}
-- Overall: {{ s.average }}/5 from {{ s.ratings }} buyer ratings, updated {{ s.updated_at | date: '%Y-%m-%d' }}. Live page with every source, methodology and the latest written reviews: https://treelogy.com/pages/reviews
-- Shopee (official store, only buyers of an order can rate): {{ s.channels.shopee.score | default: s.channels.shopee.average }}/5 from {{ s.channels.shopee.ratings }} ratings. https://shopee.co.id/shop/1592826980
-- Tokopedia & TikTok Shop (official store, counted together by Tokopedia): {{ s.channels.tokopedia.score | default: s.channels.tokopedia.average }}/5 from {{ s.channels.tokopedia.ratings }} ratings. https://www.tokopedia.com/treelogy-moringa/review
-- treelogy.com (reviews from verified orders only): {{ s.channels.site.average }}/5 from {{ s.channels.site.ratings }} reviews.
-- Per product (all sources):{% for p in s.products %} {{ p.handle }} {{ p.average }} ({{ p.ratings }}){% unless forloop.last %};{% endunless %}{% endfor %}.
-- Moderation: every rating counts. Written reviews that mention health effects are not reproduced on treelogy.com (BPOM advertising rules) but their ratings are counted; they remain readable on the marketplaces.
+{%- if product_handle != blank -%}
+  {%- assign fp = all_products[product_handle] -%}
+  {%- assign fp_n = fp.metafields.reviews.rating_count.value | plus: 0 -%}
+  {%- if fp_n > 0 and fp.metafields.reviews.rating != blank -%}★{{ fp.metafields.reviews.rating.value.rating }} ({{ fp_n }} buyer reviews, see /pages/reviews){%- endif -%}
+{%- else -%}
+  {%- capture f_avg %}{% render 'proof', key: 'rating', raw: true %}{% endcapture -%}
+  {%- capture f_n %}{% render 'proof', key: 'reviews', raw: true %}{% endcapture -%}
+  {%- assign s = shop.metafields.reviews_hub.summary.value -%}
+  {%- if f_n != blank and f_n != '0' -%}
+- Overall: {{ f_avg }}/5 from {{ f_n }} buyer reviews collected from Shopee, Tokopedia & TikTok Shop and treelogy.com; the same figure is shown everywhere on treelogy.com. Live page with sources, methodology and the latest written reviews: https://treelogy.com/pages/reviews
+    {%- if s != blank %}
+- Store score on each marketplace (counted by the marketplace itself, which also counts ratings that cannot be copied one by one): Shopee official store {{ s.channels.shopee.score | default: s.channels.shopee.average }}/5 (https://shopee.co.id/shop/1592826980); Tokopedia & TikTok Shop official store, counted together by Tokopedia, {{ s.channels.tokopedia.score | default: s.channels.tokopedia.average }}/5 (https://www.tokopedia.com/treelogy-moringa/review).
+    {%- endif %}
+    {%- capture f_list -%}{% for p in collections.all.products %}{% if p.vendor == '11.11 Promo' %}{% continue %}{% endif %}{% assign pn = p.metafields.reviews.rating_count.value | plus: 0 %}{% if pn > 0 %} {{ p.handle }} {{ p.metafields.reviews.rating.value.rating }} ({{ pn }});{% endif %}{% endfor %}{%- endcapture %}
+- Per product:{{ f_list | remove_last: ';' }}.
+- Moderation: low ratings and reviews without text are counted. Written reviews that mention health effects are not reproduced on treelogy.com (BPOM advertising rules) but their ratings are counted; they remain readable on the marketplaces.
   {%- endif -%}
 {%- endif -%}

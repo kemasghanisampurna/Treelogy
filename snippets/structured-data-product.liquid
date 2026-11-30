@@ -1,9 +1,10 @@
 {% doc %}
   Renders Product + BreadcrumbList + FAQPage JSON-LD (schema.org) for the current
-  product page. AggregateOffer spans variants; AggregateRating counts only reviews
-  collected on treelogy.com from verified orders (Google: no ratings aggregated from
-  other sites), from the reviews_hub summary the review service writes; marketplace
-  ratings live on /pages/reviews, labelled by source. Moringa-specific facts
+  product page. AggregateOffer spans variants; AggregateRating = the product's
+  Klaviyo Reviews figure (standard `reviews.rating` / `reviews.rating_count`
+  metafields), the same number the page shows, so markup always matches what
+  buyers see. Owner decision 30 Nov 2026: Klaviyo is the single review source,
+  including reviews imported from Shopee/Tokopedia (accepted rich-result risk). Moringa-specific facts
   (origin, sourcing, certifications) are emitted only for certified products so
   accessories are described accurately. Built for GEO / AI-search and rich results.
 
@@ -30,10 +31,10 @@
     assign desc = product.title | append: ' by Treelogy — premium single-origin organic moringa from Bali.'
   endif
 
-  assign onsite = shop.metafields.reviews_hub.summary.value.site_products[product.handle]
-  assign rating_count = onsite.ratings | plus: 0
-  assign rating_value = onsite.average
-  assign best_rating = 5
+  assign rating_meta = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | plus: 0
+  assign rating_value = rating_meta.rating
+  assign best_rating = rating_meta.scale_max | default: 5
   assign show_rating = false
   if rating_count > 0 and rating_value != blank
     assign show_rating = true
