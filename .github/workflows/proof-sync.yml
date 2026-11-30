@@ -1,0 +1,45 @@
+name: Sinkron bukti sosial
+
+# Tiap malam: sebaran bintang /pages/reviews dari Klaviyo, dan jumlah pembeli
+# unik ke setting tema `unique_buyers` (dipakai llms.txt, llms-full.txt,
+# agents.md — template teks itu hanya bisa membaca Theme settings).
+# Penjelasan lengkap: claudedocs/proof/README.md dan claudedocs/proof/daily-sync.mjs.
+#
+# Jadwal GitHub hanya jalan dari branch default (main). Berkas ini juga
+# ditaruh di main, dan skripnya diambil dari staging (branch yang terhubung
+# ke tema live), supaya cukup satu tempat yang dirawat.
+on:
+  schedule:
+    # Dashboard menulis treelogy.unique_buyers sekitar 02:40 WIB.
+    - cron: '30 20 * * *'   # 03:30 WIB
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Coba saja (tidak menulis apa pun)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proof-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          sparse-checkout: claudedocs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Sinkron
+        env:
+          ADMIN_API_KEY: ${{ secrets.SHOPIFY_ADMIN_API_KEY }}
+          KLAVIYO_PRIVATE_API_KEY: ${{ secrets.KLAVIYO_PRIVATE_API_KEY }}
+        run: node claudedocs/proof/daily-sync.mjs ${{ inputs.dry && '--dry' || '' }}
