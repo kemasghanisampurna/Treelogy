@@ -1,0 +1,16 @@
+{% layout none %}PROOFTEST
+locale={{ request.locale.iso_code }}
+rating={% render 'proof', key: 'rating' %}
+reviews={% render 'proof', key: 'reviews' %}
+customers={% render 'proof', key: 'customers' %}
+customers_exact={% render 'proof', key: 'customers_exact' %}
+raw_rating={% render 'proof', key: 'rating', raw: true %}
+raw_reviews={% render 'proof', key: 'reviews', raw: true %}
+raw_customers={% render 'proof', key: 'customers', raw: true %}
+text={% render 'proof', text: '[rating] dari 5 · [reviews] ulasan · [customers] pelanggan · [customers_exact] · [unknown]' %}
+pdp4={% render 'pdp4-copy', key: 'pdp3.buybox.proof_text' %}
+pdp4b={% render 'pdp4-copy', key: 'pdp3.router.heading' %}
+pdp3={% render 'pdp3-copy', key: 'pdp3.close.join_label' %}
+summary={% capture a %}{% render 'proof', key: 'rating' %}{% endcapture %}{% capture b %}{% render 'proof', key: 'reviews' %}{% endcapture %}{{ 'reviews.all_summary' | t: rating: a, count: b }}
+{% for p in collections.all.products %}{% if p.metafields.reviews.rating_count.value > 0 %}{{ p.handle }}:{{ p.metafields.reviews.rating.value.rating }}/{{ p.metafields.reviews.rating_count.value }} {% endif %}{% endfor %}
+all_count={{ collections.all.products.size }}

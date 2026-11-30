@@ -1,0 +1,138 @@
+{% doc %}
+  Satu-satunya pembaca angka bukti sosial. Semua kalimat "4,96 dari 5",
+  "2.838 ulasan", "24.900+ pelanggan" di tema lewat sini, supaya tidak ada
+  lagi angka yang diketik tangan dan basi.
+
+  Sumber:
+  - rating & jumlah ulasan = Klaviyo Reviews, lewat metafield standar
+    `reviews.rating` / `reviews.rating_count` yang ditulis app Klaviyo per
+    produk. Total toko = jumlah berbobot atas semua produk terbit
+    (`collections.all`, 15 produk aktif, jauh di bawah batas 50 for-loop).
+    Ulasan semua kanal (Shopee, Tokopedia, TikTok, situs) diimpor ke Klaviyo
+    dari dashboard treelogy-services, jadi Klaviyo = sumber tunggal.
+  - pelanggan = snippet `unique-buyers` (metafield toko
+    `treelogy.unique_buyers`, diperbarui tiap malam).
+
+  Pakai `text` untuk kalimat dengan token (setting section, locale):
+    [rating]           4,96   (2 desimal, pemisah ikut locale)
+    [reviews]          2.838  (pemisah ribuan ikut locale)
+    [customers]        24.900+ (dibulatkan ke bawah ke ratusan, selalu benar
+                               karena jumlah pembeli hanya bertambah)
+    [customers_exact]  24.936
+  Atau `key` untuk satu angka saja (rating, reviews, customers,
+  customers_exact). `raw: true` mencetak angka mentah tanpa pemisah
+  (untuk JSON-LD / atribut data).
+
+  @param {string} [text] - Kalimat yang tokennya diganti
+  @param {string} [key] - Satu angka: rating | reviews | customers | customers_exact
+  @param {boolean} [raw] - Angka mentah tanpa pemisah
+
+  @example
+  {% render 'proof', text: section.settings.score_text %}
+  {% render 'proof', key: 'rating' %}
+  {% render 'proof', key: 'reviews', raw: true %}
+{% enddoc %}
+{%- liquid
+  assign pf_count = 0
+  assign pf_sum = 0.0
+  for pf_p in collections.all.products
+    if pf_p.vendor == '11.11 Promo'
+      continue
+    endif
+    assign pf_n = pf_p.metafields.reviews.rating_count.value | plus: 0
+    if pf_n > 0 and pf_p.metafields.reviews.rating != blank
+      assign pf_count = pf_count | plus: pf_n
+      assign pf_sum = pf_p.metafields.reviews.rating.value.rating | times: pf_n | plus: pf_sum
+    endif
+  endfor
+
+  assign pf_rating_raw = ''
+  if pf_count > 0
+    assign pf_rating_raw = pf_sum | divided_by: pf_count | round: 2 | append: ''
+  endif
+
+  capture pf_cust_str
+    render 'unique-buyers', sep: ','
+  endcapture
+  assign pf_cust_raw = pf_cust_str | strip | remove: ',' | plus: 0
+  assign pf_cust_floor = pf_cust_raw | divided_by: 100 | times: 100
+
+  if raw
+    case key
+      when 'rating'
+        echo pf_rating_raw
+      when 'reviews'
+        echo pf_count
+      when 'customers'
+        echo pf_cust_floor
+      when 'customers_exact'
+        echo pf_cust_raw
+    endcase
+  else
+  assign pf_thou = ','
+  if request.locale.iso_code == 'id'
+    assign pf_thou = '.'
+  endif
+  assign pf_dec = 'products.rating.decimal_separator' | t
+  if pf_dec.size != 1
+    assign pf_dec = '.'
+  endif
+
+  assign pf_rating = pf_rating_raw
+  if pf_rating contains '.'
+    assign pf_parts = pf_rating | split: '.'
+    assign pf_frac = pf_parts[1] | append: '00' | slice: 0, 2
+    assign pf_rating = pf_parts[0] | append: pf_dec | append: pf_frac
+  elsif pf_rating != blank
+    assign pf_rating = pf_rating | append: pf_dec | append: '00'
+  endif
+
+  assign pf_nums = pf_count | append: '|' | append: pf_cust_floor | append: '|' | append: pf_cust_raw | split: '|'
+  assign pf_fmt = ''
+  for pf_num in pf_nums
+    assign pf_last = pf_num.size | minus: 1
+    assign pf_out = ''
+    for pf_i in (0..pf_last)
+      assign pf_out = pf_num | slice: pf_i, 1 | prepend: pf_out
+      assign pf_left = pf_last | minus: pf_i
+      assign pf_mod = pf_left | modulo: 3
+      if pf_left > 0 and pf_mod == 0
+        assign pf_out = pf_out | append: pf_thou
+      endif
+    endfor
+    assign pf_fmt = pf_fmt | append: pf_out | append: '|'
+  endfor
+  assign pf_f = pf_fmt | split: '|'
+  assign pf_reviews = pf_f[0]
+  assign pf_customers = pf_f[1] | append: '+'
+  assign pf_customers_exact = pf_f[2]
+
+  if text != blank
+    assign pf_txt = text | append: ''
+    if pf_rating != blank
+      assign pf_txt = pf_txt | replace: '[rating]', pf_rating | replace: '[reviews]', pf_reviews
+    endif
+    if pf_cust_raw > 0
+      assign pf_txt = pf_txt | replace: '[customers_exact]', pf_customers_exact | replace: '[customers]', pf_customers
+    endif
+    echo pf_txt
+  else
+    case key
+      when 'rating'
+        echo pf_rating
+      when 'reviews'
+        if pf_count > 0
+          echo pf_reviews
+        endif
+      when 'customers'
+        if pf_cust_raw > 0
+          echo pf_customers
+        endif
+      when 'customers_exact'
+        if pf_cust_raw > 0
+          echo pf_customers_exact
+        endif
+    endcase
+  endif
+  endif
+-%}
