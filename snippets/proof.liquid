@@ -8,6 +8,9 @@
     `reviews.rating` / `reviews.rating_count` yang ditulis app Klaviyo per
     produk. Total toko = jumlah berbobot atas semua produk terbit
     (`collections.all`, 15 produk aktif, jauh di bawah batas 50 for-loop).
+    Di template teks (llms.txt, agents.md) objek toko tidak tersedia; produk
+    lalu dibaca dari setting tema `proof_collection` (= "all") dan pelanggan
+    dari setting `unique_buyers` (fallback snippet unique-buyers).
     Ulasan semua kanal (Shopee, Tokopedia, TikTok, situs) diimpor ke Klaviyo
     dari dashboard treelogy-services, jadi Klaviyo = sumber tunggal.
   - pelanggan = snippet `unique-buyers` (metafield toko
@@ -35,7 +38,13 @@
 {%- liquid
   assign pf_count = 0
   assign pf_sum = 0.0
-  for pf_p in collections.all.products
+  # llms.txt / agents.md hanya bisa membaca `settings` (bukan shop, koleksi,
+  # produk) — di sana produk datang dari setting tema proof_collection ("all").
+  assign pf_products = collections.all.products
+  if pf_products == blank and settings.proof_collection != blank
+    assign pf_products = settings.proof_collection.products
+  endif
+  for pf_p in pf_products
     if pf_p.vendor == '11.11 Promo'
       continue
     endif

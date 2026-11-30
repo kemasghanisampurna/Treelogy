@@ -11,20 +11,22 @@
   @example
   {% render 'reviews-hub-facts' %}
 {% enddoc %}
+{%- liquid
+  assign rf_products = collections.all.products
+  if rf_products == blank and settings.proof_collection != blank
+    assign rf_products = settings.proof_collection.products
+  endif
+-%}
 {%- if product_handle != blank -%}
-  {%- assign fp = all_products[product_handle] -%}
+  {%- assign fp = rf_products | where: 'handle', product_handle | first -%}
   {%- assign fp_n = fp.metafields.reviews.rating_count.value | plus: 0 -%}
   {%- if fp_n > 0 and fp.metafields.reviews.rating != blank -%}★{{ fp.metafields.reviews.rating.value.rating }} ({{ fp_n }} buyer reviews, see /pages/reviews){%- endif -%}
 {%- else -%}
   {%- capture f_avg %}{% render 'proof', key: 'rating', raw: true %}{% endcapture -%}
   {%- capture f_n %}{% render 'proof', key: 'reviews', raw: true %}{% endcapture -%}
-  {%- assign s = shop.metafields.reviews_hub.summary.value -%}
   {%- if f_n != blank and f_n != '0' -%}
-- Overall: {{ f_avg }}/5 from {{ f_n }} buyer reviews collected from Shopee, Tokopedia & TikTok Shop and treelogy.com; the same figure is shown everywhere on treelogy.com. Live page with sources, methodology and the latest written reviews: https://treelogy.com/pages/reviews
-    {%- if s != blank %}
-- Store score on each marketplace (counted by the marketplace itself, which also counts ratings that cannot be copied one by one): Shopee official store {{ s.channels.shopee.score | default: s.channels.shopee.average }}/5 (https://shopee.co.id/shop/1592826980); Tokopedia & TikTok Shop official store, counted together by Tokopedia, {{ s.channels.tokopedia.score | default: s.channels.tokopedia.average }}/5 (https://www.tokopedia.com/treelogy-moringa/review).
-    {%- endif %}
-    {%- capture f_list -%}{% for p in collections.all.products %}{% if p.vendor == '11.11 Promo' %}{% continue %}{% endif %}{% assign pn = p.metafields.reviews.rating_count.value | plus: 0 %}{% if pn > 0 %} {{ p.handle }} {{ p.metafields.reviews.rating.value.rating }} ({{ pn }});{% endif %}{% endfor %}{%- endcapture %}
+- Overall: {{ f_avg }}/5 from {{ f_n }} buyer reviews collected from Shopee, Tokopedia & TikTok Shop and treelogy.com; the same figure is shown everywhere on treelogy.com. Live page with each marketplace's own store score, methodology and the latest written reviews: https://treelogy.com/pages/reviews
+    {%- capture f_list -%}{% for p in rf_products %}{% if p.vendor == '11.11 Promo' %}{% continue %}{% endif %}{% assign pn = p.metafields.reviews.rating_count.value | plus: 0 %}{% if pn > 0 %} {{ p.handle }} {{ p.metafields.reviews.rating.value.rating }} ({{ pn }});{% endif %}{% endfor %}{%- endcapture %}
 - Per product:{{ f_list | remove_last: ';' }}.
 - Moderation: low ratings and reviews without text are counted. Written reviews that mention health effects are not reproduced on treelogy.com (BPOM advertising rules) but their ratings are counted; they remain readable on the marketplaces.
   {%- endif -%}
