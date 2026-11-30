@@ -10,7 +10,7 @@
 
   @example
   {% render 'reviews-hub-facts' %}
-{% enddoc %}
+{% enddoc -%}
 {%- liquid
   assign rf_products = collections.all.products
   if rf_products == blank and settings.proof_collection != blank
