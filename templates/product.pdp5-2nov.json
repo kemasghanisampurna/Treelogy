@@ -86,7 +86,7 @@
           "type": "testimonial_slider",
           "settings": {
             "heading": "from our community",
-            "rating_score": "4.9/5",
+            "rating_score": "[rating]/5",
             "bg_color": "#f8f8f4",
             "text_color": "#6c7256",
             "padding_top": 15,
