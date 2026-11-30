@@ -215,7 +215,7 @@
         "id": "unique_buyers",
         "label": "Total pembeli unik",
         "default": 21583,
-        "info": "Dipakai bila pembaruan otomatis dimatikan, dan selalu di llms.txt, llms-full.txt, dan agents.md (template teks tidak bisa membaca data toko). Angka harian terbaru ada di Settings > Custom data > Shop > Pembeli unik."
+        "info": "Dipakai bila pembaruan otomatis dimatikan, dan selalu di llms.txt, llms-full.txt, dan agents.md (template teks tidak bisa membaca data toko; di sana dibulatkan ke bawah ke ratusan, mis. 24.900+). Samakan sesekali dengan angka harian di Settings > Custom data > Shop > Pembeli unik."
       },
       {
         "type": "checkbox",
@@ -223,6 +223,12 @@
         "label": "Perbarui otomatis setiap hari",
         "default": true,
         "info": "Dashboard menghitung ulang setiap malam dari semua pesanan terjual di Shopify, Shopee, Tokopedia, dan TikTok Shop (batal dan retur tidak dihitung), lalu menyimpannya di metafield toko treelogy.unique_buyers."
+      },
+      {
+        "type": "collection",
+        "id": "proof_collection",
+        "label": "Koleksi sumber angka ulasan (llms.txt)",
+        "info": "Berisi \"all\" (semua produk). llms.txt, llms-full.txt, dan agents.md tidak bisa membaca data toko, jadi rating dan jumlah ulasan Klaviyo di sana dihitung dari produk koleksi ini lewat snippets/proof.liquid. Jangan diubah."
       }
     ]
   }
