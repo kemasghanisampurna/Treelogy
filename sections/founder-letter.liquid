@@ -67,7 +67,7 @@
             class="fl-text {% if block.settings.size == 'small' %}fl-text--small{% else %}fl-text--body{% endif %} {% if block.settings.width == 'wide' %}fl-text--wide{% endif %}"
             {{ block.shopify_attributes }}
           >
-            {{ block.settings.content }}
+            {% render 'proof', text: block.settings.content %}
           </div>
 
         {% when 'checklist' %}

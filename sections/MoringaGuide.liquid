@@ -26,7 +26,7 @@
     {%- if section.settings.why_body != blank -%}
       <div class="moringa-guide__why">
         <h3 class="moringa-guide__subheading">{{ section.settings.why_heading }}</h3>
-        <div class="moringa-guide__why-body">{{ section.settings.why_body }}</div>
+        <div class="moringa-guide__why-body">{% render 'proof', text: section.settings.why_body %}</div>
         {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
           <a class="moringa-guide__cta" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label }}</a>
         {%- endif -%}
@@ -185,7 +185,7 @@
       "type": "richtext",
       "id": "why_body",
       "label": "Why body",
-      "default": "<p>Treelogy grows, hand-harvests at dawn, gently dehydrates, cold-presses, and encapsulates its moringa powder, moringa capsules, and cold-pressed moringa seed oil in its own BPOM-certified facility, with no fillers or additives. Being single-origin and vertically integrated means every batch is traceable from seed to shelf. Treelogy is trusted by more than 7,800 customers.</p>"
+      "default": "<p>Treelogy grows, hand-harvests at dawn, gently dehydrates, cold-presses, and encapsulates its moringa powder, moringa capsules, and cold-pressed moringa seed oil in its own BPOM-certified facility, with no fillers or additives. Being single-origin and vertically integrated means every batch is traceable from seed to shelf. Treelogy is trusted by more than [customers_exact] customers.</p>"
     },
     {
       "type": "text",

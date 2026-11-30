@@ -40,7 +40,7 @@
         "intro": {
           "type": "text",
           "settings": {
-            "content": "<p>Lima tahun lalu kami menanam pohon moringa pertama di Bali. Tahun 2024, Treelogy lahir dari kebun itu. Hari ini, lebih dari 10.000 orang merawat kesehatan dari dalam dengan daun kami, dan dari luar dengan seed oil kami. Kami bersyukur kamu ada di sini. Sejak itu:<\/p>",
+            "content": "<p>Lima tahun lalu kami menanam pohon moringa pertama di Bali. Tahun 2024, Treelogy lahir dari kebun itu. Hari ini, [customers] orang merawat kesehatan dari dalam dengan daun kami, dan dari luar dengan seed oil kami. Kami bersyukur kamu ada di sini. Sejak itu:<\/p>",
             "size": "body",
             "width": "wide"
           }
