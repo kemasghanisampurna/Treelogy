@@ -18,7 +18,8 @@
   endif
 -%}
 {%- if product_handle != blank -%}
-  {%- assign fp = rf_products | where: 'handle', product_handle | first -%}
+  {%- assign fp = nil -%}
+  {%- for rp in rf_products -%}{%- if rp.handle == product_handle -%}{%- assign fp = rp -%}{%- break -%}{%- endif -%}{%- endfor -%}
   {%- assign fp_n = fp.metafields.reviews.rating_count.value | plus: 0 -%}
   {%- if fp_n > 0 and fp.metafields.reviews.rating != blank -%}★{{ fp.metafields.reviews.rating.value.rating }} ({{ fp_n }} buyer reviews, see /pages/reviews){%- endif -%}
 {%- else -%}
