@@ -17,7 +17,7 @@
       <div class="lp-reviews__stars" aria-hidden="true">★★★★★</div>
 
       {% if section.settings.score_text != blank %}
-        <div class="lp-reviews__score">{{ section.settings.score_text }}</div>
+        <div class="lp-reviews__score">{% render 'proof', text: section.settings.score_text %}</div>
       {% endif %}
 
       {% if section.settings.show_breakdown %}
@@ -472,7 +472,7 @@
       "type": "text",
       "id": "score_text",
       "label": "Teks skor",
-      "default": "4,8 dari 5 · 10.000+ ulasan"
+      "default": "[rating] dari 5 · [reviews] ulasan"
     },
     {
       "type": "text",

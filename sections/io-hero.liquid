@@ -38,7 +38,8 @@
           {%- for block in section.blocks -%}
             <li class="io-hero__proof-item" {{ block.shopify_attributes }}>
               {%- if block.type == 'rating' -%}
-                <span class="io-stars" role="img" aria-label="{{ block.settings.rating_label | escape }}">
+                {%- capture io_rl %}{% render 'proof', text: block.settings.rating_label %}{% endcapture -%}
+                <span class="io-stars" role="img" aria-label="{{ io_rl | escape }}">
                   {%- for i in (1..5) -%}
                     {% render 'io-icon', name: 'star', size: 16 %}
                   {%- endfor -%}
@@ -48,9 +49,11 @@
               {%- endif -%}
               <span>
                 {%- if block.settings.highlight != blank -%}
-                  <strong>{{ block.settings.highlight | escape }}</strong>
+                  {%- capture io_hl %}{% render 'proof', text: block.settings.highlight %}{% endcapture -%}
+                  <strong>{{ io_hl | escape }}</strong>
                 {%- endif -%}
-                {{ block.settings.text | escape }}
+                {%- capture io_tx %}{% render 'proof', text: block.settings.text %}{% endcapture -%}
+                {{ io_tx | escape }}
               </span>
             </li>
           {%- endfor -%}
@@ -371,19 +374,19 @@
           "type": "text",
           "id": "highlight",
           "label": "Bold text",
-          "default": "4,8"
+          "info": "Pakai [rating] untuk rating Klaviyo"
         },
         {
           "type": "text",
           "id": "text",
           "label": "Text",
-          "default": "/5 dari 10.000+ ulasan"
+          "info": "Token: [rating] [reviews] [customers]"
         },
         {
           "type": "text",
           "id": "rating_label",
           "label": "Screen reader label",
-          "default": "Dinilai 4,8 dari 5 bintang"
+          "info": "Pakai [rating] untuk rating Klaviyo"
         }
       ]
     }
@@ -394,7 +397,7 @@
       "blocks": [
         {
           "type": "proof",
-          "settings": { "icon": "heart", "highlight": "10.000+", "text": "Pelanggan Puas" }
+          "settings": { "icon": "heart", "highlight": "[customers]", "text": "Pelanggan Puas" }
         },
         { "type": "rating" },
         {

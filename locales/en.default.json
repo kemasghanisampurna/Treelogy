@@ -24,7 +24,7 @@
         "free_total_label": "Provided"
       },
       "alternative_payment_method_banner": {
-        "or": "⭐⭐⭐⭐⭐ Rate 4.8\/5 | 👥 10,000+ Customers",
+        "or": "⭐⭐⭐⭐⭐ Rated 4.96\/5 | 👥 24,900+ customers",
         "or_pay_another_way": "60 days money back guaranteed"
       }
     }
@@ -453,9 +453,9 @@
     },
     "proof": {
       "heading": "What customers say",
-      "rating": "4.9\/5",
-      "rating_aria": "Rated 4.9 out of 5 stars",
-      "customers_html": "10,000+ customers",
+      "rating": "[rating]\/5",
+      "rating_aria": "Rated [rating] out of 5 stars",
+      "customers_html": "[customers] customers",
       "quote": "Utk yang moringa seed oil ini sih juara banget. Hari ke-4 setelah pemakaian setiap malam kulit muka terasa lbh lembab. Saya beranikan pergi keluar rumah tanpa skin care apapun. Dan amaaannnn… kulit ga terasa kering. Saya uji coba pakaikan ke bibir setiap malam cuma setetes kecil. Voila! Paginya bibir jadi lembab loh.. seriusan.",
       "attribution": "— Verified buyer",
       "cta": "Get The Full Size",
@@ -504,9 +504,9 @@
     },
     "proof": {
       "heading": "What customers say",
-      "rating": "4.9\/5",
-      "rating_aria": "Rated 4.9 out of 5 stars",
-      "customers_html": "10,000+ customers",
+      "rating": "[rating]\/5",
+      "rating_aria": "Rated [rating] out of 5 stars",
+      "customers_html": "[customers] customers",
       "quote": "Saya awal beli Treelogy bulan Des 2025<br>dan Treelogy saya tidak pernah putus<br>hingga saat ini",
       "attribution": "— Rina S. Verified buyer",
       "closing_html": "It really is made that simple.<br>And for thousands of customers, that's exactly<br>what keeps them consistent."
@@ -648,7 +648,7 @@
   },
   "pdp3": {
     "buybox": {
-      "proof_text": "4.96 \/ 5 · 22,000+ customers",
+      "proof_text": "[rating] \/ 5 · [customers] customers",
       "per_day_suffix": "a day",
       "cta_label": "Choose your pack",
       "wa_label": "Ask us on WhatsApp",
@@ -658,7 +658,7 @@
     },
     "router": {
       "eyebrow": "Pick what brought you here",
-      "heading": "Why 22,000+ customers|chose this leaf.",
+      "heading": "Why [customers] customers|chose this leaf.",
       "subheading": "Choose your reason. The capsule is the same.",
       "cta_label": "Choose your pack",
       "review_meta": "Verified buyer",
@@ -945,7 +945,7 @@
     },
     "close": {
       "heading": "Try it for 60 days with breakfast. Keep the tin either way.",
-      "join_label": "Join 22,000+ customers",
+      "join_label": "Join [customers] customers",
       "cta_label": "Choose your pack",
       "wa_label": "Ask a real person on WhatsApp",
       "note": "A real person answers seven days a week."

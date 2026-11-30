@@ -450,9 +450,9 @@
     },
     "proof": {
       "heading": "Kata pelanggan",
-      "rating": "4.9\/5",
-      "rating_aria": "Dinilai 4,9 dari 5 bintang",
-      "customers_html": "10,000+ customers",
+      "rating": "[rating]\/5",
+      "rating_aria": "Dinilai [rating] dari 5 bintang",
+      "customers_html": "[customers] pelanggan",
       "quote": "Utk yang moringa seed oil ini sih juara banget. Hari ke-4 setelah pemakaian setiap malam kulit muka terasa lbh lembab. Saya beranikan pergi keluar rumah tanpa skin care apapun. Dan amaaannnn… kulit ga terasa kering. Saya uji coba pakaikan ke bibir setiap malam cuma setetes kecil. Voila! Paginya bibir jadi lembab loh.. seriusan.",
       "attribution": "— Verified buyer",
       "cta": "Beli Full Size",
@@ -501,9 +501,9 @@
     },
     "proof": {
       "heading": "Kata pelanggan",
-      "rating": "4.9\/5",
-      "rating_aria": "Dinilai 4,9 dari 5 bintang",
-      "customers_html": "10,000+ customers",
+      "rating": "[rating]\/5",
+      "rating_aria": "Dinilai [rating] dari 5 bintang",
+      "customers_html": "[customers] pelanggan",
       "quote": "Saya awal beli Treelogy bulan Des 2025<br>dan Treelogy saya tidak pernah putus<br>hingga saat ini",
       "attribution": "— Rina S. Verified buyer",
       "closing_html": "Memang dibuat sesederhana itu.<br>Dan buat ribuan pelanggan, justru itu<br>yang membuat mereka tetap konsisten."
@@ -645,7 +645,7 @@
   },
   "pdp3": {
     "buybox": {
-      "proof_text": "4,96 \/ 5 · 22.000+ pelanggan",
+      "proof_text": "[rating] \/ 5 · [customers] pelanggan",
       "per_day_suffix": "per hari",
       "cta_label": "Pilih Paket",
       "wa_label": "Tanya kami di WhatsApp",
@@ -655,7 +655,7 @@
     },
     "router": {
       "eyebrow": "Pilih yang membawamu ke sini",
-      "heading": "Kenapa 22.000+ pelanggan|memilih daun ini.",
+      "heading": "Kenapa [customers] pelanggan|memilih daun ini.",
       "subheading": "Pilih alasan yang paling dekat. Kapsulnya tetap sama.",
       "cta_label": "Pilih Paket",
       "review_meta": "Pembeli terverifikasi",
@@ -942,7 +942,7 @@
     },
     "close": {
       "heading": "Coba 60 hari saat sarapan. Kalengnya tetap untuk kamu.",
-      "join_label": "Gabung bersama 22.000+ pelanggan",
+      "join_label": "Gabung bersama [customers] pelanggan",
       "cta_label": "Pilih Paket",
       "wa_label": "Tanya langsung ke tim kami di WhatsApp",
       "note": "Yang menjawab orang sungguhan, tujuh hari seminggu."

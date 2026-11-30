@@ -9,7 +9,7 @@
     {% endif %}
 
     {% if section.settings.text != blank %}
-      <p class="lp-final__text">{{ section.settings.text }}</p>
+      <p class="lp-final__text">{% render 'proof', text: section.settings.text %}</p>
     {% endif %}
 
     {% if section.settings.cta_label != blank %}

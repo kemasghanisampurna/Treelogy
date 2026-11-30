@@ -626,7 +626,7 @@
                                   clip-rule="evenodd" /></svg>
                             {% endfor %}
                           </div>
-                          <span class="rating-score">{{ block.settings.rating_score }}</span>
+                          <span class="rating-score">{% render 'proof', text: block.settings.rating_score %}</span>
                         </div>
                       </div>
                     </div>
@@ -1638,7 +1638,7 @@
             "type": "text",
             "id": "rating_score",
             "label": "Rating Score",
-            "default": "4.9/5"
+            "default": "[rating]/5"
           },
           {
             "type": "header",

@@ -1,4 +1,9 @@
 {%- liquid
+  assign og_pf_rating = 'oil_guide.proof.rating' | t
+  assign og_pf_rating_aria = 'oil_guide.proof.rating_aria' | t
+  assign og_pf_customers_html = 'oil_guide.proof.customers_html' | t
+-%}
+{%- liquid
   if section.settings.product
     assign cta_url = section.settings.product.url
   else
@@ -13,7 +18,7 @@
     <div
       class="og-proof__rating"
       role="img"
-      aria-label="{{ 'oil_guide.proof.rating_aria' | t }}"
+      aria-label="{% render 'proof', text: og_pf_rating_aria %}"
     >
       <img
         src="{{ 'oil-guide-stars.svg' | asset_url }}"
@@ -24,10 +29,10 @@
         decoding="async"
         class="og-proof__stars"
       >
-      <span class="og-proof__score" aria-hidden="true">{{ 'oil_guide.proof.rating' | t }}</span>
+      <span class="og-proof__score" aria-hidden="true">{% render 'proof', text: og_pf_rating %}</span>
     </div>
 
-    <p class="og-proof__count">{{ 'oil_guide.proof.customers_html' | t }}</p>
+    <p class="og-proof__count">{% render 'proof', text: og_pf_customers_html %}</p>
 
     <blockquote class="og-proof__quote">
       <p class="og-proof__text">

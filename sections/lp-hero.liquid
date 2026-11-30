@@ -119,22 +119,24 @@
               {% endif %}
               {{ block.shopify_attributes }}
             >
+              {%- capture lp_hl %}{% render 'proof', text: block.settings.highlight %}{% endcapture -%}
+              {%- capture lp_tx %}{% render 'proof', text: block.settings.text %}{% endcapture -%}
               {% if block.settings.prefix != blank and block.settings.highlight != blank %}
                 <span>{{ block.settings.prefix }}</span>
               {% endif %}
               {% if block.settings.highlight != blank %}
                 <strong
                   class="lp-hero__count"
-                  data-lp-count="{{ block.settings.highlight | escape }}"
+                  data-lp-count="{{ lp_hl | escape }}"
                   data-lp-count-duration="{{ section.settings.count_duration | default: 3400 }}"
                 >
-                  {{- block.settings.highlight -}}
+                  {{- lp_hl -}}
                 </strong>
               {% endif %}
               {%- if block.settings.prefix != blank and block.settings.highlight == blank -%}
-                {{ block.settings.prefix }} {{ block.settings.text }}
+                {{ block.settings.prefix }} {{ lp_tx }}
               {%- else -%}
-                {{ block.settings.text }}
+                {{ lp_tx }}
               {%- endif -%}
             </{{ proof_tag }}>
           {% endfor %}

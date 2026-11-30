@@ -1,3 +1,8 @@
+{%- liquid
+  assign wc_pf_rating = 'why_capsules.proof.rating' | t
+  assign wc_pf_rating_aria = 'why_capsules.proof.rating_aria' | t
+  assign wc_pf_customers_html = 'why_capsules.proof.customers_html' | t
+-%}
 <section class="wc-proof og-section">
   <div class="og-container wc-proof__wrap">
     <h2 class="og-visually-hidden">{{ 'why_capsules.proof.heading' | t }}</h2>
@@ -5,7 +10,7 @@
     <div
       class="wc-proof__rating"
       role="img"
-      aria-label="{{ 'why_capsules.proof.rating_aria' | t }}"
+      aria-label="{% render 'proof', text: wc_pf_rating_aria %}"
     >
       <img
         src="{{ 'oil-guide-stars.svg' | asset_url }}"
@@ -16,10 +21,10 @@
         decoding="async"
         class="wc-proof__stars"
       >
-      <span class="wc-proof__score" aria-hidden="true">{{ 'why_capsules.proof.rating' | t }}</span>
+      <span class="wc-proof__score" aria-hidden="true">{% render 'proof', text: wc_pf_rating %}</span>
     </div>
 
-    <p class="wc-proof__count">{{ 'why_capsules.proof.customers_html' | t }}</p>
+    <p class="wc-proof__count">{% render 'proof', text: wc_pf_customers_html %}</p>
 
     <blockquote class="wc-proof__quote">
       <p class="wc-proof__text">

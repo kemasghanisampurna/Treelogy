@@ -21,7 +21,7 @@
     {%- endif -%}
 
     {%- if section.settings.text != blank -%}
-      <div class="io-lede io-final__text">{{ section.settings.text }}</div>
+      <div class="io-lede io-final__text">{% render 'proof', text: section.settings.text %}</div>
     {%- endif -%}
 
     {%- if section.settings.cta_label != blank -%}
@@ -157,7 +157,7 @@
       "type": "richtext",
       "id": "text",
       "label": "Text",
-      "default": "<p>Bergabung dengan 10.000+ perempuan Indonesia yang memilih jalan alami.</p>"
+      "default": "<p>Bergabung dengan [customers] pelanggan yang memilih jalan alami.</p>"
     },
     {
       "type": "text",
