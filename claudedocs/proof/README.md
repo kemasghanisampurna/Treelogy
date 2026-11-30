@@ -38,18 +38,28 @@ Setting bertipe resource tetap jalan, lengkap dengan metafield-nya. Maka:
 - produk ← setting tema `proof_collection` = "all" (proof & reviews-hub-facts
   memakainya bila `collections.all` kosong) → rating/ulasan tetap Klaviyo, live;
 - pelanggan ← setting `unique_buyers` (Theme settings > Pembeli Unik),
-  dibulatkan jadi 24,900+; diperbarui otomatis tiap malam oleh proof-sync.
+  dibulatkan jadi 24,900+; diperbarui otomatis oleh treelogy-proof-sync (VPS).
 
-## Otomatis tiap malam (GitHub Actions)
-`.github/workflows/proof-sync.yml` (di `main` untuk jadwal, skrip diambil dari
-`staging`) menjalankan `claudedocs/proof/daily-sync.mjs` pukul 03:30 WIB:
-1. sebaran bintang /pages/reviews ← Klaviyo (`sync-metafields.mjs --summary-only`);
-2. setting tema `unique_buyers` ← metafield `treelogy.unique_buyers`, hanya bila
+## Otomatis
+**Utama — VPS, tiap menit** (`treelogy-vps`, systemd `treelogy-proof-sync.timer`,
+kode `/opt/treelogy-proof-sync`, env `/etc/treelogy-proof-sync/env` disalin dari
+env wa-popup-sync, state `/var/lib/treelogy-proof-sync/state.json`):
+`daily-sync.mjs --watch`
+1. Begitu app Klaviyo menulis `reviews.*` (sesudah ulasan masuk/diimpor dan
+   terbit), sebaran bintang /pages/reviews dihitung ulang dari Klaviyo API
+   (~80 detik). Tanpa perubahan: 1 panggilan Shopify, Klaviyo tidak disentuh.
+2. Setting tema `unique_buyers` ← metafield `treelogy.unique_buyers` bila
    ratusannya naik; checksum dicek ulang sebelum menulis; tidak pernah turun.
-Secrets repo: `SHOPIFY_ADMIN_API_KEY`, `KLAVIYO_PRIVATE_API_KEY` (dipasang 30 Nov).
-Jalankan manual: tab Actions → "Sinkron bukti sosial" → Run workflow (centang
-"Coba saja" untuk dry run), atau lokal `node --env-file=.env claudedocs/proof/daily-sync.mjs --dry`.
-Uji ke draft: `--theme <id>`.
+Gagal → 1 pesan Telegram per gangguan + 1 saat pulih.
+Perbarui kode: `rsync -a claudedocs/proof/daily-sync.mjs claudedocs/proof/vps claudedocs/klaviyo-reviews/sync-metafields.mjs treelogy-vps:/tmp/treelogy-proof-src/`
+lalu `ssh treelogy-vps 'sudo bash /tmp/treelogy-proof-src/vps/install.sh'`.
+Log: `ssh treelogy-vps 'journalctl -u treelogy-proof-sync -n 50'`.
+
+**Cadangan — GitHub Actions tiap malam 03:30 WIB** (`.github/workflows/proof-sync.yml`
+di `main`, skrip dari `staging`; secrets `SHOPIFY_ADMIN_API_KEY`,
+`KLAVIYO_PRIVATE_API_KEY`). Idempoten, aman berjalan berdampingan.
+
+Manual: `node --env-file=.env claudedocs/proof/daily-sync.mjs [--dry] [--theme <id>]`.
 
 ## Sesudah impor ulasan ke Klaviyo (manual, opsional)
 `node --env-file=.env claudedocs/klaviyo-reviews/sync-metafields.mjs --dry`

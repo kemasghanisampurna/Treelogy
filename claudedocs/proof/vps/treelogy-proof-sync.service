@@ -1,0 +1,20 @@
+[Unit]
+Description=Bukti sosial: sebaran bintang Klaviyo -> /pages/reviews, pembeli unik -> setting tema (llms.txt)
+Documentation=https://github.com/kemasghanisampurna/Treelogy/blob/staging/claudedocs/proof/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=treelogyproof
+Group=treelogyproof
+EnvironmentFile=/etc/treelogy-proof-sync/env
+StateDirectory=treelogy-proof-sync
+StateDirectoryMode=0750
+ExecStart=/usr/bin/env node /opt/treelogy-proof-sync/proof/daily-sync.mjs --watch
+# Putaran dengan perubahan membaca semua ulasan Klaviyo (~80 detik).
+TimeoutStartSec=600
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
