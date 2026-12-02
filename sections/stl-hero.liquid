@@ -133,7 +133,6 @@
     height: 100%;
   }
   .stl__media img { object-fit: cover; display: block; }
-  .stl__media--mobile { display: none; }
   @media (min-width: 990px) {
     .stl__media {
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%);
@@ -391,8 +390,6 @@
     .stl__certs { justify-content: center; gap: 18px; margin-top: 20px; }
     .stl__certs img { height: 38px; }
     .stl__actions { justify-content: center; margin-top: 22px; }
-    .stl__media--desktop { display: none; }
-    .stl__media--mobile { display: block; }
     .stl-card { width: min(300px, calc(100% - 24px)); padding: 12px; }
     .stl-card__link { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; }
     .stl-card__title { font-size: 14px; }
@@ -421,7 +418,7 @@
         <ul class="stl__certs" aria-label="{{ 'shop_the_look.certs_label' | t | escape }}">
           <li><img src="{{ 'oil-guide-cert-usda.svg' | asset_url }}" alt="USDA Organic" width="46" height="46" loading="eager"></li>
           <li><img src="{{ 'oil-guide-cert-halal.svg' | asset_url }}" alt="Halal Indonesia" width="26" height="46" loading="eager"></li>
-          <li><img src="{{ 'oil-guide-cert-pom.png' | asset_url }}" alt="Badan POM" width="46" height="46" loading="eager"></li>
+          <li><img src="{{ 'oil-guide-cert-pom-138.webp' | asset_url }}" alt="Badan POM" width="46" height="46" loading="eager"></li>
         </ul>
       {%- endif -%}
       <div class="stl__actions">
@@ -436,11 +433,24 @@
 
     <div class="stl__stage" data-stl-stage>
       {%- if img != blank -%}
-        <div class="stl__media stl__media--desktop">
-          {{ img | image_url: width: 1600 | image_tag: widths: '800, 1100, 1400, 1600', sizes: '(min-width: 1445px) 780px, (min-width: 990px) 54vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image_alt }}
-        </div>
-        <div class="stl__media stl__media--mobile">
-          {{ img_mobile | image_url: width: 1100 | image_tag: widths: '450, 650, 850, 1100', sizes: '100vw', loading: 'eager', alt: section.settings.image_alt }}
+        {%- comment -%}
+          Satu <picture>, bukan dua <img> (desktop + mobile) yang disembunyikan
+          lewat CSS: <img loading="eager"> yang display:none TETAP diunduh,
+          jadi ponsel dulu menarik dua gambar hero dan fetchpriority=high justru
+          jatuh ke versi desktop yang tidak terlihat. Kini browser memilih satu
+          sumber lewat media query yang sama dengan CSS (989px) dan gambar itu
+          yang mendapat prioritas tinggi (LCP beranda).
+        {%- endcomment -%}
+        <div class="stl__media">
+          <picture>
+            <source
+              media="(max-width: 989px)"
+              srcset="{{ img_mobile | image_url: width: 450 }} 450w, {{ img_mobile | image_url: width: 650 }} 650w, {{ img_mobile | image_url: width: 850 }} 850w, {{ img_mobile | image_url: width: 1100 }} 1100w"
+              sizes="100vw"
+              width="{{ img_mobile.width }}"
+              height="{{ img_mobile.height }}">
+            {{ img | image_url: width: 1600 | image_tag: widths: '800, 1100, 1400, 1600', sizes: '(min-width: 1445px) 780px, (min-width: 990px) 54vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image_alt }}
+          </picture>
         </div>
       {%- else -%}
         <div class="stl__media">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
