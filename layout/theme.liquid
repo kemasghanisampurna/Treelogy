@@ -602,6 +602,19 @@
 
     <script>
       (function () {
+        try {
+          var tlTh = window.Shopify && Shopify.theme;
+          if (tlTh && /\/products\/organic-moringa-capsules\/?$/.test(location.pathname)) {
+            var tlArm = tlTh.id === 191579619570 ? 'b' : (tlTh.role !== 'main' || document.querySelector('[data-treatment-ids]')) ? 'a' : '';
+            if (tlArm) {
+              window.__TL_ROLLOUT_ARM__ = tlArm;
+              window._uxa = window._uxa || [];
+              window._uxa.push(['setPath', location.pathname.replace(/\/$/, '') + '/__ab-' + tlArm, { lifespan: 'onNextPageviewOnly' }]);
+            }
+          }
+        } catch (e) {}
+      })();
+      (function () {
         var loaded = false;
         function loadContentsquare() {
           if (loaded) return;
