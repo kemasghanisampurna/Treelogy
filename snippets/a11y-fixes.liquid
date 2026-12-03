@@ -5,8 +5,10 @@
   dicabut sebagai satu unit.
 
   Isi — tiap blok menutup satu temuan Lighthouse/axe di treelogy.com:
-  1. Section Featured Products (latar sage #A5BB87): teks krem #F8F8F2 cuma
-     1.95:1. Teks + bintang + titik slider jadi tinta #2B3C35 (5.4:1).
+  1. DICABUT 3 Des atas permintaan user: section berlatar sage #A5BB87
+     (Featured Products, Crew, Featured Article) SENGAJA tetap teks krem
+     #F8F8F2 walau kontrasnya 1.95:1 — keputusan desain, jangan diubah lagi
+     tanpa persetujuan.
   2. Titik slider 8px gagal target-size (min 24px). Kotak sentuhnya dibesarkan
      jadi 24px lewat border transparan; titik yang terlihat tetap 8px.
   3. Footer: teks "privacy" rgba(248,248,242,.5) di #2B3C35 cuma 4.03:1 → .72.
@@ -22,14 +24,6 @@
   {% render 'a11y-fixes' %}
 {% enddoc %}
 <style>
-  .featured-slider,
-  .featured-slider .card .card-detail,
-  .featured-slider .card .card-detail__description,
-  .section.featured-slider .star-review .rating-text,
-  .section.featured-slider .klr-prev-badge__text,
-  .section.featured-slider .klr-prev-badge__text span{color:#2B3C35}
-  .section.featured-slider .star-review svg path{fill:#2B3C35}
-  .featured-slider .swiper-pagination.type-product span{background-color:#2B3C35}
 
   .featured-slider .swiper-pagination span.swiper-pagination-bullet,
   .virtual-content .navigation .dot{
@@ -43,10 +37,6 @@
 
   .usp-pagination .usp-dot{margin:0 10px}
 
-  /* Crew carousel (halaman Farm): latar sage yang sama → tinta. */
-  .section.crew-carousel{color:#2B3C35}
-  .crew-carousel .navigation .nav-wrapper{border-color:#2B3C35}
-  .crew-carousel .navigation .nav-wrapper svg path{fill:#2B3C35}
 
   /* Widget ulasan Klaviyo: abu #7B7B7B = 3.97:1 di #F8F8F2 → #666 (5.4:1). */
   .klr-rev__timestamp,
@@ -72,11 +62,6 @@
   .timeline-item__content .timeline-item__description{opacity:1}
   .protocol-variant-card .pv-content .pv-prices .pv-original{color:#5a5f47}
 
-  .section.featured-article .content,
-  .section.featured-article .content h1,
-  .section.featured-article .content .top,
-  .section.featured-article .content .body-desk{color:#2B3C35}
-  .section.featured-article .content .top .category::after{background-color:#2B3C35}
   /* Tautan menu aktif = opacity .5 (3.5–4.2:1 di footer gelap). .75 tetap terlihat redup tapi lolos AA;
      di navigasi blog berlatar terang perlu 1 (olive #6C7256 = 4.7:1). */
   .menu-listing__item a.active{opacity:.75}
