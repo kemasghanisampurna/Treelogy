@@ -1,0 +1,92 @@
+{% doc %}
+  Perbaikan aksesibilitas lintas-halaman (3 Des 2026), dirender sekali dari
+  sections/Header.liquid. Sengaja dipisah dari theme.css (berkas raksasa yang
+  salinan lokalnya sering tertinggal dari live) supaya bisa ditinjau dan
+  dicabut sebagai satu unit.
+
+  Isi — tiap blok menutup satu temuan Lighthouse/axe di treelogy.com:
+  1. Section Featured Products (latar sage #A5BB87): teks krem #F8F8F2 cuma
+     1.95:1. Teks + bintang + titik slider jadi tinta #2B3C35 (5.4:1).
+  2. Titik slider 8px gagal target-size (min 24px). Kotak sentuhnya dibesarkan
+     jadi 24px lewat border transparan; titik yang terlihat tetap 8px.
+  3. Footer: teks "privacy" rgba(248,248,242,.5) di #2B3C35 cuma 4.03:1 → .72.
+     PDP: deskripsi linimasa (opacity .85 menurunkan #567350 ke 3.7:1) → opacity 1;
+     harga coret kartu varian #6C7256 di #E3E9D7 (4.04:1) → #5A5F47 (5.3:1);
+     titik slider USP & testimoni dijarakkan ≥24px antar-pusat (lolos target-size
+     lewat jarak, titik yang terlihat tidak berubah).
+  4. Gambar popup Klaviyo tanpa atribut alt (Klaviyo tidak mengisinya kalau
+     alt kosong di editor form). Diisi di sini sebagai jaring pengaman; sumber
+     yang benar tetap kolom alt di editor Klaviyo.
+
+  @example
+  {% render 'a11y-fixes' %}
+{% enddoc %}
+<style>
+  .featured-slider,
+  .featured-slider .card .card-detail,
+  .featured-slider .card .card-detail__description,
+  .section.featured-slider .star-review .rating-text,
+  .section.featured-slider .klr-prev-badge__text,
+  .section.featured-slider .klr-prev-badge__text span{color:#2B3C35}
+  .section.featured-slider .star-review svg path{fill:#2B3C35}
+  .featured-slider .swiper-pagination.type-product span{background-color:#2B3C35}
+
+  .featured-slider .swiper-pagination span.swiper-pagination-bullet,
+  .virtual-content .navigation .dot{
+    box-sizing:content-box;
+    border:8px solid transparent;
+    background-clip:padding-box;
+    margin:0;
+  }
+  .featured-slider .swiper-pagination{gap:0}
+  .virtual-content .navigation{gap:0}
+
+  .usp-pagination .usp-dot{margin:0 10px}
+  /* Titik testimoni menumpuk di atas tautan slide, jadi lolos lewat jarak tidak cukup:
+     tombolnya sendiri dibuat 24px, titik 5px digambar ulang oleh ::after. */
+  .tm-pagination .tm-dot,
+  .tm-pagination .tm-dot.tm-dot-active{
+    position:relative;width:24px;height:24px;margin:0;padding:0;
+    border:0;opacity:1;background:transparent!important;
+  }
+  .tm-pagination .tm-dot::after{
+    content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;
+    transform:translate(-50%,-50%);border-radius:50%;
+    border:.3px solid #000;opacity:.3;box-sizing:content-box;
+    transition:opacity .3s ease,background-color .3s ease;
+  }
+  .tm-pagination .tm-dot.tm-dot-active::after{background:#2b3c35;border-color:#2b3c35;opacity:1}
+
+  .timeline-item__content .timeline-item__description{opacity:1}
+  .protocol-variant-card .pv-content .pv-prices .pv-original{color:#5a5f47}
+
+  .section.featured-article .content,
+  .section.featured-article .content h1,
+  .section.featured-article .content .top,
+  .section.featured-article .content .body-desk{color:#2B3C35}
+  .section.featured-article .content .top .category::after{background-color:#2B3C35}
+  .blog-listng .navigation .menu-listing__item a.active{opacity:1}
+
+  footer .top-footer .form__inputs .input-wrapper .accept,
+  footer .top-footer .form__inputs .input-wrapper .accept a{color:rgba(248,248,242,.72)}
+</style>
+<script>
+  (function () {
+    var ALT = {{ request.locale.iso_code | slice: 0, 2 | json }} === 'id'
+      ? 'Bubuk, kapsul, dan minyak moringa organik Treelogy'
+      : 'Treelogy organic moringa powder, capsules and oil';
+    function fix(root) {
+      var imgs = root.tagName === 'IMG' ? [root] : root.getElementsByTagName('img');
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        if (!img.hasAttribute('alt') && img.classList.contains('needsclick')) img.setAttribute('alt', ALT);
+      }
+    }
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) if (added[j].nodeType === 1) fix(added[j]);
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  })();
+</script>

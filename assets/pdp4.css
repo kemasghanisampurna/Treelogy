@@ -226,7 +226,7 @@ html{scroll-behavior:smooth}
   /* ------------------------------------------------------------------ 2. SEMANTIC (light / "on paper") */
   --sk-text-primary:   var(--sk-green-900);
   --sk-text-secondary: var(--sk-green-300);      /* solid dried leaf, not alpha */
-  --sk-text-disabled:  var(--sk-green-900-a50);
+  --sk-text-disabled:  rgba(33,61,41,.72); /* a11y 3 Des: .50 = 2.7:1, gagal WCAG AA utk harga coret */
   --sk-text-error:     var(--sk-red-700);
   --sk-text-warning:   var(--sk-green-900);
   --sk-text-success:   var(--sk-green-900);
@@ -362,7 +362,7 @@ html{scroll-behavior:smooth}
 :root[data-theme="dark"] .sk-light {
   --sk-text-primary:   var(--sk-green-900);
   --sk-text-secondary: var(--sk-green-300);
-  --sk-text-disabled:  var(--sk-green-900-a50);
+  --sk-text-disabled:  rgba(33,61,41,.72); /* a11y 3 Des: .50 = 2.7:1, gagal WCAG AA utk harga coret */
   --sk-surface-page:      var(--sk-snow);
   --sk-surface-secondary: var(--sk-ivory);
   --sk-surface-tertiary:  var(--sk-foam);
@@ -1633,3 +1633,6 @@ header.header-nav .header-menu{
    dengan tinggi aslinya, jadi begitu bagian di atasnya dirender, sasaran
    chip router meleset (-141 px, bukan +63) dan CLS saat gulir naik dari
    0,006 ke 0,49. Jangan dipasang lagi tanpa tinggi per-bagian yang diukur. */
+
+/* a11y 3 Des 2026: teks sekunder di kartu mist #d7e6c6 cuma 4.47:1 — digelapkan satu tingkat (5.2:1). */
+.sk-card--mist{--sk-text-secondary:#4a6236}

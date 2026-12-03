@@ -8,6 +8,7 @@
   @param {number} [height] - Optional height attribute override for the placeholder
   @param {string} [sizes] - The sizes attribute (defaults to '100vw')
   @param {string} [loading] - 'eager' or 'lazy' (defaults to 'eager')
+  @param {string} [alt] - Alt text; defaults to the image's own alt (needed when `image` is a URL string)
 
   @example
   {% render 'Image', image: section.settings.logo, sizes: '302px' %}
@@ -17,6 +18,7 @@
 {% liquid
   assign attr_sizes = sizes | default: '100vw'
   assign attr_loading = loading | default: 'lazy'
+  assign attr_alt = alt | default: image.alt
 %}
 
 {% if image %}
@@ -30,7 +32,7 @@
       widths: srcset_widths,
       sizes: attr_sizes,
       loading: attr_loading,
-      alt: image.alt
+      alt: attr_alt
   }}
 {% else %}
   <img

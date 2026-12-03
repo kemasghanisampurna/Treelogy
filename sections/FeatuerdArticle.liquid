@@ -8,7 +8,8 @@
   <div class="main-grid">
     <div class="content">
       <div class="banner">
-        {% render 'Image', image: thumb, loading: 'eager' %}
+        {%- assign banner_alt = article.image.alt | default: article.title -%}
+        {% render 'Image', image: thumb, loading: 'eager', alt: banner_alt %}
       </div>
       <div cwlass="content">
         <div class="top body-mobile">

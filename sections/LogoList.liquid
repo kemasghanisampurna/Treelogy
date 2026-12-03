@@ -43,10 +43,12 @@
             {%- endif -%}
 
             {%- if block.settings.image != blank -%}
+              {%- comment -%} `| default` di dalam argumen image_tag diterapkan ke HTML keluarannya, bukan ke alt — jadi alt lewat assign. {%- endcomment -%}
+              {%- assign logo_alt = block.settings.image.alt | default: 'Certification logo' -%}
               {{
-                block.settings.image 
-                | image_url: width: 400 
-                | image_tag: loading: 'lazy', class: 'logo-list__image', widths: '100, 200, 300, 400', alt: block.settings.image.alt | default: 'Logo'
+                block.settings.image
+                | image_url: width: 400
+                | image_tag: loading: 'lazy', class: 'logo-list__image', widths: '100, 200, 300, 400', alt: logo_alt
               }}
             {%- else -%}
               {{ 'image' | placeholder_svg_tag: 'logo-list__image' }}

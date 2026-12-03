@@ -390,7 +390,7 @@
                     <div class="usp-slide">
                       <div class="usp-content">
                         {% if block.settings.heading_1 != blank %}
-                          <h3 class="usp-heading">{{ block.settings.heading_1 }}</h3>
+                          <h3 class="usp-heading" aria-level="2">{{ block.settings.heading_1 }}</h3>
                         {% endif %}
                         {% if block.settings.text_1 != blank %}
                           <div class="usp-text">{{ block.settings.text_1 }}</div>
@@ -404,7 +404,7 @@
                     <div class="usp-slide">
                       <div class="usp-content">
                         {% if block.settings.heading_2 != blank %}
-                          <h3 class="usp-heading">{{ block.settings.heading_2 }}</h3>
+                          <h3 class="usp-heading" aria-level="2">{{ block.settings.heading_2 }}</h3>
                         {% endif %}
                         {% if block.settings.text_2 != blank %}
                           <div class="usp-text">{{ block.settings.text_2 }}</div>
@@ -418,7 +418,7 @@
                     <div class="usp-slide">
                       <div class="usp-content">
                         {% if block.settings.heading_3 != blank %}
-                          <h3 class="usp-heading">{{ block.settings.heading_3 }}</h3>
+                          <h3 class="usp-heading" aria-level="2">{{ block.settings.heading_3 }}</h3>
                         {% endif %}
                         {% if block.settings.text_3 != blank %}
                           <div class="usp-text">{{ block.settings.text_3 }}</div>
@@ -474,7 +474,8 @@
                     {% if block.settings.image_1 != blank %}
                       <div class="logo-list__item">
                         {% if block.settings.link_1 != blank %}<a href="{{ block.settings.link_1 }}" class="logo-list__link">{% endif %}
-                        {{ block.settings.image_1 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: block.settings.image_1.alt }}
+                        {%- assign logo_alt = block.settings.image_1.alt | default: 'Certification logo' -%}
+                        {{ block.settings.image_1 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: logo_alt }}
                         {% if block.settings.link_1 != blank %}</a>{% endif %}
                       </div>
                     {% endif %}
@@ -483,7 +484,8 @@
                     {% if block.settings.image_2 != blank %}
                       <div class="logo-list__item">
                         {% if block.settings.link_2 != blank %}<a href="{{ block.settings.link_2 }}" class="logo-list__link">{% endif %}
-                        {{ block.settings.image_2 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: block.settings.image_2.alt }}
+                        {%- assign logo_alt = block.settings.image_2.alt | default: 'Certification logo' -%}
+                        {{ block.settings.image_2 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: logo_alt }}
                         {% if block.settings.link_2 != blank %}</a>{% endif %}
                       </div>
                     {% endif %}
@@ -492,7 +494,8 @@
                     {% if block.settings.image_3 != blank %}
                       <div class="logo-list__item">
                         {% if block.settings.link_3 != blank %}<a href="{{ block.settings.link_3 }}" class="logo-list__link">{% endif %}
-                        {{ block.settings.image_3 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: block.settings.image_3.alt }}
+                        {%- assign logo_alt = block.settings.image_3.alt | default: 'Certification logo' -%}
+                        {{ block.settings.image_3 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: logo_alt }}
                         {% if block.settings.link_3 != blank %}</a>{% endif %}
                       </div>
                     {% endif %}
@@ -501,7 +504,8 @@
                     {% if block.settings.image_4 != blank %}
                       <div class="logo-list__item">
                         {% if block.settings.link_4 != blank %}<a href="{{ block.settings.link_4 }}" class="logo-list__link">{% endif %}
-                        {{ block.settings.image_4 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: block.settings.image_4.alt }}
+                        {%- assign logo_alt = block.settings.image_4.alt | default: 'Certification logo' -%}
+                        {{ block.settings.image_4 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: logo_alt }}
                         {% if block.settings.link_4 != blank %}</a>{% endif %}
                       </div>
                     {% endif %}
@@ -510,7 +514,8 @@
                     {% if block.settings.image_5 != blank %}
                       <div class="logo-list__item">
                         {% if block.settings.link_5 != blank %}<a href="{{ block.settings.link_5 }}" class="logo-list__link">{% endif %}
-                        {{ block.settings.image_5 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: block.settings.image_5.alt }}
+                        {%- assign logo_alt = block.settings.image_5.alt | default: 'Certification logo' -%}
+                        {{ block.settings.image_5 | image_url: width: 400 | image_tag: loading: 'lazy', class: 'logo-list__image', alt: logo_alt }}
                         {% if block.settings.link_5 != blank %}</a>{% endif %}
                       </div>
                     {% endif %}
@@ -523,7 +528,18 @@
             {% comment %} === TEXT LIST (CONCERNS) START === {% endcomment %}
             <style>{{ 'section-text-list.css' | inline_asset_content }}</style>
 
-            {%- style -%}
+            {%- comment -%}
+            a11y 3 Des 2026: warna teks dari setting dipakai apa adanya KECUALI kontrasnya
+            di latar halaman (#f8f8f2) di bawah WCAG AA 4.5:1 — #757575 bawaan cuma 4.32.
+          {%- endcomment -%}
+          {%- liquid
+            assign tl_color = block.settings.text_color
+            assign tl_ratio = tl_color | color_contrast: '#f8f8f2'
+            if tl_ratio < 4.5
+              assign tl_color = tl_color | color_darken: 10
+            endif
+          -%}
+          {%- style -%}
               #TextList-{{ block.id }} {
                 background-color: {{ block.settings.bg_color }};
                 padding-top: {{ block.settings.padding_top }}px;
@@ -534,7 +550,7 @@
                 max-width: {{ block.settings.max_width }}px;
                 text-align: {{ block.settings.text_align }};
                 font-size: {{ block.settings.font_size }}px;
-                color: {{ block.settings.text_color }};
+                color: {{ tl_color }};
               }
               #TextList-{{ block.id }}
               .concerns-list__label {
@@ -542,7 +558,7 @@
               }
               #TextList-{{ block.id }}
               .concerns-list__item {
-                color: {{ block.settings.text_color }};
+                color: {{ tl_color }};
               }
           {%- endstyle -%}
 

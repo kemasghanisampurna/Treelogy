@@ -67,7 +67,7 @@
           </svg>
         </div>
       </div>
-      <div class="button button-search mobile" id="button-search">
+      <div class="button button-search mobile" id="button-search" role="button" tabindex="0" aria-label="Search">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -168,6 +168,7 @@
 </div>
 <div id="country-code"></div>
 {% render 'account-panel-shell' %}
+{% render 'a11y-fixes' %}
 
 {% stylesheet %}
   /* --- header di layar sangat sempit -----------------------------------

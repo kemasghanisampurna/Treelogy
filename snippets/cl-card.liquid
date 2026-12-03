@@ -60,7 +60,7 @@
 -%}
 {%- capture actions -%}
   <div class="cl-card__actions">
-    <a class="cl-btn" href="{{ p.url }}">{{ 'collection_v2.learn_more' | t }}</a>
+    <a class="cl-btn" href="{{ p.url }}">{{ 'collection_v2.learn_more' | t }}<span class="sr-only">: {{ p.title | escape }}</span></a>
     {%- comment -%} PopupVariants mengangkat <img> terdekat dari tombol ATC ke thumbnail popup — img ini harus lebih dekat dari foto kartu. {%- endcomment -%}
     {%- if p.available and popup_media != blank -%}
       <img src="{{ popup_media | image_url: width: 240 }}" alt="" width="240" height="240" loading="lazy" hidden>
