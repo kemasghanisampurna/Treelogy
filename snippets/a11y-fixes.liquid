@@ -1,6 +1,6 @@
 {% doc %}
   Perbaikan aksesibilitas lintas-halaman (3 Des 2026), dirender sekali dari
-  sections/Header.liquid. Sengaja dipisah dari theme.css (berkas raksasa yang
+  layout/theme.liquid (bukan Header — halaman chromeless spt /pages/links tak punya header). Sengaja dipisah dari theme.css (berkas raksasa yang
   salinan lokalnya sering tertinggal dari live) supaya bisa ditinjau dan
   dicabut sebagai satu unit.
 
@@ -42,6 +42,18 @@
   .virtual-content .navigation{gap:0}
 
   .usp-pagination .usp-dot{margin:0 10px}
+
+  /* Crew carousel (halaman Farm): latar sage yang sama → tinta. */
+  .section.crew-carousel{color:#2B3C35}
+  .crew-carousel .navigation .nav-wrapper{border-color:#2B3C35}
+  .crew-carousel .navigation .nav-wrapper svg path{fill:#2B3C35}
+
+  /* Widget ulasan Klaviyo: abu #7B7B7B = 3.97:1 di #F8F8F2 → #666 (5.4:1). */
+  .klr-rev__timestamp,
+  .klr-histogram__frequency{color:#666!important}
+
+  /* Tautan di dalam paragraf wajib bisa dibedakan tanpa warna. */
+  .rv-block p a{text-decoration:underline;text-underline-offset:2px}
   /* Titik testimoni menumpuk di atas tautan slide, jadi lolos lewat jarak tidak cukup:
      tombolnya sendiri dibuat 24px, titik 5px digambar ulang oleh ::after. */
   .tm-pagination .tm-dot,
@@ -65,6 +77,9 @@
   .section.featured-article .content .top,
   .section.featured-article .content .body-desk{color:#2B3C35}
   .section.featured-article .content .top .category::after{background-color:#2B3C35}
+  /* Tautan menu aktif = opacity .5 (3.5–4.2:1 di footer gelap). .75 tetap terlihat redup tapi lolos AA;
+     di navigasi blog berlatar terang perlu 1 (olive #6C7256 = 4.7:1). */
+  .menu-listing__item a.active{opacity:.75}
   .blog-listng .navigation .menu-listing__item a.active{opacity:1}
 
   footer .top-footer .form__inputs .input-wrapper .accept,

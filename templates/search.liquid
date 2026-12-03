@@ -1,6 +1,6 @@
 {% paginate search.results by 10 %}
   <form action="/search" method="get" role="search">
-    <input type="search" name="q" value="{{ search.terms | escape }}">
+    <input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'general.search.submit' | t | escape }}">
     <button type="submit">{{ 'general.search.submit' | t }}</button>
   </form>
 
