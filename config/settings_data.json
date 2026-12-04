@@ -9,8 +9,6 @@
  */
 {
   "current": {
-    "unique_buyers": 25261,
-    "proof_collection": "all",
     "favicon_light_mode": "shopify://shop_images/favicon_-_picto_-_treelogy_1.png",
     "favicon_dark_mode": "shopify://shop_images/favicon_-_picto_-_treelogy_dark_mode_2.png",
     "tax_footer_setting": "",
@@ -30,6 +28,8 @@
     "gtm_container_id": "GTM-5M855J4V",
     "show_staged_variants": true,
     "variant_card_v2": true,
+    "unique_buyers": 25261,
+    "proof_collection": "all",
     "favicon": "shopify://shop_images/favicon_-_picto_-_treelogy.png",
     "sections": {
       "Header": {
@@ -170,11 +170,6 @@
         "disabled": false,
         "settings": {}
       },
-      "14330190941940559546": {
-        "type": "shopify://apps/apex-attribution/blocks/apex/019f0527-1ddd-78db-9b4c-8b9d95e007bf",
-        "disabled": false,
-        "settings": {}
-      },
       "14765707872805527779": {
         "type": "shopify://apps/a-b-test-treelogy/blocks/ab-test/01a06723-306f-7b5d-ab1e-b8435e719d91",
         "disabled": false,
@@ -202,6 +197,11 @@
           "agent_activator_font_size": 16,
           "agent_border_radius": 24
         }
+      },
+      "14330190941940559546": {
+        "type": "shopify://apps/apex-attribution/blocks/apex/019f0527-1ddd-78db-9b4c-8b9d95e007bf",
+        "disabled": true,
+        "settings": {}
       }
     }
   },
