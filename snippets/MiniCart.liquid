@@ -2076,8 +2076,7 @@
   Setiap ruas mengikuti snippets/CartItemCard.liquid:
     img     = item.image | default: product.featured_image, 240x240 crop center
     title   = product.title
-    variant = custom.cart_item_description → custom.staged_plan_label →
-              custom.time_protocol → variant.title,
+    variant = custom.cart_item_description → variant.title,
               dan kosong untuk produk bervarian tunggal (baris itu memang
               tidak dicetak)
 
@@ -2094,8 +2093,6 @@
   {%- for v in product.variants -%}
     {%- assign v_img = v.image | default: product.featured_image -%}
     {%- capture v_label %}{{ v.metafields.custom.cart_item_description }}{% endcapture -%}
-    {%- if v_label == blank -%}{%- capture v_label %}{{ v.metafields.custom.staged_plan_label }}{% endcapture -%}{%- endif -%}
-    {%- if v_label == blank -%}{%- capture v_label %}{{ v.metafields.custom.time_protocol }}{% endcapture -%}{%- endif -%}
     {%- if v_label == blank -%}{%- assign v_label = v.title -%}{%- endif -%}
     {%- if product.has_only_default_variant -%}{%- assign v_label = '' -%}{%- endif -%}
     {%- unless forloop.first -%},{%- endunless -%}

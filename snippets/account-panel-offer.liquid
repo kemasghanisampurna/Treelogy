@@ -109,7 +109,8 @@
     {%- for v in product.variants -%}
       {%- liquid
         assign desc_lines = v.metafields.pdp3.description.value | default: v.metafields.pdp3.description | newline_to_br | split: '<br />'
-        assign caps = v.title | split: ' ' | first | plus: 0
+        assign sku_parts = v.sku | split: '-'
+        assign caps = sku_parts[1] | plus: 0
         assign per_day = 0
         if caps > 0
           assign per_day = v.price | times: 3 | divided_by: caps

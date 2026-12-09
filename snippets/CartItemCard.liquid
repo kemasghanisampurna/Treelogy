@@ -71,16 +71,10 @@
   comment
     Sumber utama: metafield varian custom.cart_item_description ("Cart item
     description") — teks khusus baris keranjang, bisa diedit per varian di
-    admin. Kosong = rantai lama di bawah. Peta ATC_LINES di
-    snippets/MiniCart.liquid memakai rantai yang sama (kartu optimistis).
+    admin. Kosong = nama varian (mis. kapsul: "3 months" / "3 bulan"). Peta
+    ATC_LINES di snippets/MiniCart.liquid memakai rantai yang sama.
   endcomment
   assign cart_variant_label = item.variant.metafields.custom.cart_item_description
-  if cart_variant_label == blank
-    assign cart_variant_label = item.variant.metafields.custom.staged_plan_label
-  endif
-  if cart_variant_label == blank
-    assign cart_variant_label = item.variant.metafields.custom.time_protocol
-  endif
   if cart_variant_label == blank
     assign cart_variant_label = item.variant.title
   endif
